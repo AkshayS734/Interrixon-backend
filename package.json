@@ -1,0 +1,32 @@
+{
+  "name": "interrixon-backend",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon --exec ts-node src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Akshay Shukla",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/cors": "^11.2.0",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.7.1",
+    "mongoose": "^9.1.4",
+    "nanoid": "^3.3.11",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "@fastify/type-provider-typebox": "^6.1.0",
+    "@types/nanoid": "^2.1.0",
+    "@types/node": "^25.0.9",
+    "nodemon": "^3.1.11",
+    "socket.io-client": "^4.8.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

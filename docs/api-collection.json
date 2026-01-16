@@ -1,0 +1,229 @@
+{
+  "info": {
+    "name": "Interrixon Poll API",
+    "description": "API endpoints for Interrixon polling platform",
+    "version": "1.0.0"
+  },
+  "_meta": {
+    "purpose": "Manual API testing & documentation",
+    "note": "Examples only. Actual responses may evolve."
+  },
+  "requests": [
+    {
+      "name": "Create Single Choice Poll",
+      "method": "POST",
+      "url": "http://localhost:4000/polls",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "What is your favorite programming language?",
+        "description": "Vote for your top choice",
+        "type": "SINGLE_CHOICE",
+        "options": [
+          { "id": "1", "text": "JavaScript" },
+          { "id": "2", "text": "TypeScript" },
+          { "id": "3", "text": "Python" },
+          { "id": "4", "text": "Go" }
+        ]
+      }
+    },
+    {
+      "name": "Create Multi Choice Poll",
+      "method": "POST",
+      "url": "http://localhost:4000/polls",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Which frontend frameworks have you used?",
+        "description": "Select all that apply",
+        "type": "MULTI_CHOICE",
+        "options": [
+          { "id": "1", "text": "React" },
+          { "id": "2", "text": "Vue" },
+          { "id": "3", "text": "Angular" },
+          { "id": "4", "text": "Svelte" }
+        ]
+      }
+    },
+    {
+      "name": "Create Rating Poll",
+      "method": "POST",
+      "url": "http://localhost:4000/polls",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "How satisfied are you with our service?",
+        "description": "Rate from 1 to 5",
+        "type": "RATING",
+        "options": []
+      }
+    },
+    {
+      "name": "Create Text Poll",
+      "method": "POST",
+      "url": "http://localhost:4000/polls",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "What feature would you like to see next?",
+        "description": "Share your ideas",
+        "type": "TEXT",
+        "options": []
+      }
+    },
+    {
+      "name": "Get Poll by Code",
+      "method": "GET",
+      "url": "http://localhost:4000/polls/:code",
+      "headers": {},
+      "description": "Replace :code with actual poll code (e.g., A7B2C9)"
+    },
+    {
+      "name": "Get Poll - Example",
+      "method": "GET",
+      "url": "http://localhost:4000/polls/{POLL_CODE}",
+      "headers": {},
+      "description": "Example with code"
+    },
+    {
+      "name": "Create Poll - Minimal",
+      "method": "POST",
+      "url": "http://localhost:4000/polls",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Quick Poll",
+        "type": "SINGLE_CHOICE",
+        "options": [
+          { "id": "1", "text": "Yes" },
+          { "id": "2", "text": "No" }
+        ]
+      }
+    },
+    {
+      "name": "Create Poll - Invalid (Should fail)",
+      "method": "POST",
+      "url": "http://localhost:4000/polls",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Invalid Poll",
+        "type": "SINGLE_CHOICE",
+        "options": [
+          { "id": "1", "text": "Only one option" }
+        ]
+      },
+      "description": "This should return 400 error - choice polls need at least 2 options"
+    },
+    {
+      "name": "Update Poll Status - Make LIVE",
+      "method": "PATCH",
+      "url": "http://localhost:4000/polls/:code/status",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "LIVE",
+        "hostKey": "T7SCXYF9OVT7"
+      },
+      "description": "Replace :code with actual poll code. Use hostKey from poll creation response. Transitions poll from CREATED to LIVE (enables voting)."
+    },
+    {
+      "name": "Update Poll Status - Close Poll",
+      "method": "PATCH",
+      "url": "http://localhost:4000/polls/:code/status",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "CLOSED",
+        "hostKey": "T7SCXYF9OVT7"
+      },
+      "description": "Transitions poll from LIVE to CLOSED (disables voting, finalizes results)."
+    }
+  ],
+  "expectedResponses": {
+    "createPoll": {
+      "statusCode": 201,
+      "example": {
+        "id": "507f1f77bcf86cd799439011",
+        "title": "What is your favorite programming language?",
+        "description": "Vote for your top choice",
+        "type": "SINGLE_CHOICE",
+        "options": [
+          { "id": "1", "text": "JavaScript" },
+          { "id": "2", "text": "TypeScript" },
+          { "id": "3", "text": "Python" },
+          { "id": "4", "text": "Go" }
+        ],
+        "status": "CREATED",
+        "code": "A7B2C9",
+        "hostKey": "T7SCXYF9OVT7",
+        "createdAt": "2026-01-16T10:00:00.000Z",
+        "updatedAt": "2026-01-16T10:00:00.000Z"
+      }
+    },
+    "getPoll": {
+      "statusCode": 200,
+      "example": {
+        "id": "507f1f77bcf86cd799439011",
+        "title": "What is your favorite programming language?",
+        "type": "SINGLE_CHOICE",
+        "options": [],
+        "status": "CREATED",
+        "code": "A7B2C9",
+        "createdAt": "2026-01-16T10:00:00.000Z",
+        "updatedAt": "2026-01-16T10:00:00.000Z"
+      }
+    },
+    "notFound": {
+      "statusCode": 404,
+      "example": {
+        "statusCode": 404,
+        "error": "Not Found",
+        "message": "Poll with code 'INVALID' not found"
+      }
+    },
+    "badRequest": {
+      "statusCode": 400,
+      "example": {
+        "statusCode": 400,
+        "error": "Bad Request",
+        "message": "Choice-based polls must have at least 2 options"
+     ,
+    "updatePollStatus": {
+      "statusCode": 200,
+      "example": {
+        "id": "507f1f77bcf86cd799439011",
+        "title": "What is your favorite programming language?",
+        "description": "Vote for your top choice",
+        "type": "SINGLE_CHOICE",
+        "options": [
+          { "id": "1", "text": "JavaScript" },
+          { "id": "2", "text": "TypeScript" },
+          { "id": "3", "text": "Python" },
+          { "id": "4", "text": "Go" }
+        ],
+        "status": "LIVE",
+        "code": "A7B2C9",
+        "createdAt": "2026-01-16T10:00:00.000Z",
+        "updatedAt": "2026-01-16T10:00:00.000Z"
+      }
+    },
+    "unauthorized": {
+      "statusCode": 401,
+      "example": {
+        "statusCode": 401,
+        "error": "Unauthorized",
+        "message": "Invalid host key"
+      }
+    } }
+    }
+  }
+}
